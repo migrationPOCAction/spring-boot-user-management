@@ -5,6 +5,7 @@ import com.example.user.service.UserService;
 import org.springframework.http.ResponseEntity;
 import javax.validation.Valid;
 import com.example.user.model.User;
+import org.springframework.http.HttpStatus;
 
 @RestController
 @RequestMapping("/users")
@@ -16,10 +17,9 @@ public class UserController {
         this.userService = userService;
     }
 
-    @PostMapping
-    public ResponseEntity<User> createUser(@Valid @RequestBody User user) {
-        return ResponseEntity.ok(userService.createUser(user));
+    @GetMapping("/{id}")
+    public ResponseEntity<User> getUser(@PathVariable Long id) {
+        User user = userService.getUser(id);
+        return ResponseEntity.ok(user);
     }
-
-    // Other CRUD methods
 }
