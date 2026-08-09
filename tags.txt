@@ -1,0 +1,4 @@
+tag: v1.0.0
+Tag: feature/add-logging
+Tag: bugfix/fix-user-creation
+Tag: refactor/user-service
